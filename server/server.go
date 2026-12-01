@@ -16,7 +16,6 @@ import (
 	_ "embed"
 	"fmt"
 	"image/png"
-	"io"
 	"log"
 	"net/http"
 	"path"
@@ -43,26 +42,12 @@ type HTTPServer struct {
 	renderer renderer.Renderer
 }
 
-// ---------------------------------------------------------------------------
-// Resources embedded into the final binary file
-// ---------------------------------------------------------------------------
-
-// HTML pages, templates, and part of pages
-//
-//go:embed index.html
-var indexPage string
-
 // NewHTTPServer constructs new instance of HTTP server
 func NewHTTPServer(port uint, renderer renderer.Renderer) Server {
 	return HTTPServer{
 		port:     port,
 		renderer: renderer,
 	}
-}
-
-func (s HTTPServer) indexPageHandler(writer http.ResponseWriter, r *http.Request) {
-	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
-	io.WriteString(writer, indexPage)
 }
 
 func (s HTTPServer) newFractalPageHandler(w http.ResponseWriter, r *http.Request) {
