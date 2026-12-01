@@ -93,10 +93,6 @@ func (s HTTPServer) staticIconHandler(w http.ResponseWriter, r *http.Request) {
 	http.ServeFile(w, r, fullPath)
 }
 
-func (s HTTPServer) styleSheetHandler(w http.ResponseWriter, r *http.Request) {
-	http.ServeFile(w, r, "web-content/svitava.css")
-}
-
 func (s HTTPServer) fractalImageHandler(w http.ResponseWriter, r *http.Request) {
 	fractalName, err := parseStringQueryParameter(r, "fractal", "Classic Mandelbrot set")
 	if err != nil {
