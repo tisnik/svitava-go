@@ -15,6 +15,7 @@ package cplx_test
 import (
 	"testing"
 
+	"github.com/tisnik/svitava-go/deepimage"
 	"github.com/tisnik/svitava-go/params"
 	"github.com/tisnik/svitava-go/renderer/cplx"
 )
@@ -31,9 +32,12 @@ func BenchmarkCalcMandelbrot(b *testing.B) {
 		Cy0:     0,
 		Maxiter: MAXITER,
 	}
-	zimage := cplx.NewZImage(WIDTH, HEIGHT)
+	image, err := deepimage.New(WIDTH, HEIGHT)
+	if err != nil {
+		b.Fail()
+	}
 	for i := 0; i < b.N; i++ {
-		cplx.CalcMandelbrot(WIDTH, HEIGHT, params, zimage)
+		cplx.CalcMandelbrot(params, image)
 	}
 }
 
@@ -43,9 +47,12 @@ func BenchmarkCalcMandelbrotComplex(b *testing.B) {
 		Cy0:     0,
 		Maxiter: MAXITER,
 	}
-	zimage := cplx.NewZImage(WIDTH, HEIGHT)
+	image, err := deepimage.New(WIDTH, HEIGHT)
+	if err != nil {
+		b.Fail()
+	}
 	for i := 0; i < b.N; i++ {
-		cplx.CalcMandelbrotComplex(WIDTH, HEIGHT, params, zimage)
+		cplx.CalcMandelbrotComplex(params, image)
 	}
 }
 
@@ -55,8 +62,11 @@ func BenchmarkCalcJulia(b *testing.B) {
 		Cy0:     1.0,
 		Maxiter: MAXITER,
 	}
-	zimage := cplx.NewZImage(WIDTH, HEIGHT)
+	image, err := deepimage.New(WIDTH, HEIGHT)
+	if err != nil {
+		b.Fail()
+	}
 	for i := 0; i < b.N; i++ {
-		cplx.CalcJulia(WIDTH, HEIGHT, params, zimage)
+		cplx.CalcJulia(params, image)
 	}
 }
