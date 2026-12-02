@@ -18,9 +18,6 @@ import (
 	"image/png"
 	"log"
 	"net/http"
-	"path"
-	"path/filepath"
-	"strings"
 
 	"github.com/tisnik/svitava-go/image"
 	"github.com/tisnik/svitava-go/palettes"
@@ -60,12 +57,14 @@ func (s HTTPServer) galleryPageHandler(w http.ResponseWriter, r *http.Request) {
 func (s HTTPServer) settingsPageHandler(w http.ResponseWriter, r *http.Request) {
 }
 
+/*
 func (s HTTPServer) staticImageHandler(w http.ResponseWriter, r *http.Request) {
 	imageName := r.URL.String()
 	fileName := strings.TrimPrefix(imageName, "/image/")
 	fullPath := "web-content/images/" + fileName
 	http.ServeFile(w, r, fullPath)
 }
+*/
 
 func (s HTTPServer) mandelbrotPageHandler(w http.ResponseWriter, r *http.Request) {
 	http.ServeFile(w, r, "web-content/mandelbrot.html")
@@ -77,20 +76,6 @@ func (s HTTPServer) complexFractalsPageHandler(w http.ResponseWriter, r *http.Re
 
 func (s HTTPServer) attractorsFractalsPageHandler(w http.ResponseWriter, r *http.Request) {
 	http.ServeFile(w, r, "web-content/attractors.html")
-}
-
-func (s HTTPServer) staticIconHandler(w http.ResponseWriter, r *http.Request) {
-	iconName := r.URL.String()
-	fileName := strings.TrimPrefix(iconName, "/icons/")
-
-	cleanPath := path.Clean(fileName)
-
-	if strings.HasPrefix(cleanPath, "..") || cleanPath == "." {
-		http.Error(w, "invalid path", http.StatusBadRequest)
-		return
-	}
-	fullPath := filepath.Join("web-content/icons", cleanPath)
-	http.ServeFile(w, r, fullPath)
 }
 
 func (s HTTPServer) fractalImageHandler(w http.ResponseWriter, r *http.Request) {
