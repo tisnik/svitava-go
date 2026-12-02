@@ -19,18 +19,18 @@ import (
 )
 
 func TestStyleSheetHandler(t *testing.T) {
-	// Create a new HTTPServer instance
+	// Create a new dummy HTTPServer instance
 	srv := HTTPServer{}
 
 	// Create a request to the handler
-	req, _ := http.NewRequest("GET", "/styles.css", nil)
-	req.Header.Set("Accept", "text/css")
+	request, _ := http.NewRequest("GET", "/styles.css", nil)
+	request.Header.Set("Accept", "text/css")
 
 	// Create a response recorder
 	recorder := httptest.NewRecorder()
 
 	// Call the handler
-	srv.styleSheetHandler(recorder, req)
+	srv.styleSheetHandler(recorder, request)
 
 	// Check the status code
 	if recorder.Code != http.StatusOK {
@@ -44,7 +44,7 @@ func TestStyleSheetHandler(t *testing.T) {
 		t.Errorf("Expected Content-Type %q, got %q", expectedContentType, actualContentType)
 	}
 
-	// Check the response body
+	// Check the response body matches stylesheet
 	expectedBody := svitavaStylesheet
 	actualBody := recorder.Body.String()
 	if actualBody != expectedBody {
