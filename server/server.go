@@ -57,15 +57,6 @@ func (s HTTPServer) galleryPageHandler(w http.ResponseWriter, r *http.Request) {
 func (s HTTPServer) settingsPageHandler(w http.ResponseWriter, r *http.Request) {
 }
 
-/*
-func (s HTTPServer) staticImageHandler(w http.ResponseWriter, r *http.Request) {
-	imageName := r.URL.String()
-	fileName := strings.TrimPrefix(imageName, "/image/")
-	fullPath := "web-content/images/" + fileName
-	http.ServeFile(w, r, fullPath)
-}
-*/
-
 func (s HTTPServer) mandelbrotPageHandler(w http.ResponseWriter, r *http.Request) {
 	http.ServeFile(w, r, "web-content/mandelbrot.html")
 }
@@ -136,9 +127,6 @@ func (s HTTPServer) Serve() {
 	http.HandleFunc("/attractors", s.attractorsFractalsPageHandler)
 	//http.HandleFunc("/image/main/{type}", s.staticImageHandler)
 	http.HandleFunc("/render", s.fractalImageHandler)
-
-	//imageServer := http.FileServer(http.Dir("web-content/images/"))
-	//http.Handle("/image/", http.StripPrefix("/image", imageServer))
 
 	// int port -> address
 	addr := fmt.Sprintf(":%d", s.port)
