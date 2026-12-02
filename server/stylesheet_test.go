@@ -1,0 +1,53 @@
+//
+//  (C) Copyright 2019 - 2026  Pavel Tisnovsky
+//
+//  All rights reserved. This program and the accompanying materials
+//  are made available under the terms of the Eclipse Public License v1.0
+//  which accompanies this distribution, and is available at
+//  http://www.eclipse.org/legal/epl-v10.html
+//
+//  Contributors:
+//      Pavel Tisnovsky
+//
+
+package server
+
+import (
+	"net/http"
+	"net/http/httptest"
+	"testing"
+)
+
+func TestStyleSheetHandler(t *testing.T) {
+	// Create a new HTTPServer instance
+	srv := HTTPServer{}
+
+	// Create a request to the handler
+	req, _ := http.NewRequest("GET", "/styles.css", nil)
+	req.Header.Set("Accept", "text/css")
+
+	// Create a response recorder
+	recorder := httptest.NewRecorder()
+
+	// Call the handler
+	srv.styleSheetHandler(recorder, req)
+
+	// Check the status code
+	if recorder.Code != http.StatusOK {
+		t.Errorf("Expected status code %d, got %d", http.StatusOK, recorder.Code)
+	}
+
+	// Check the content type header
+	expectedContentType := "text/css; charset=utf-8"
+	actualContentType := recorder.Header().Get("Content-Type")
+	if actualContentType != expectedContentType {
+		t.Errorf("Expected Content-Type %q, got %q", expectedContentType, actualContentType)
+	}
+
+	// Check the response body
+	expectedBody := svitavaStylesheet
+	actualBody := recorder.Body.String()
+	if actualBody != expectedBody {
+		t.Errorf("Expected body %q, got %q", expectedBody, actualBody)
+	}
+}
