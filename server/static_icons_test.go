@@ -1,4 +1,16 @@
-package server
+//
+//  (C) Copyright 2024, 2026  Pavel Tisnovsky
+//
+//  All rights reserved. This program and the accompanying materials
+//  are made available under the terms of the Eclipse Public License v1.0
+//  which accompanies this distribution, and is available at
+//  http://www.eclipse.org/legal/epl-v10.html
+//
+//  Contributors:
+//      Pavel Tisnovsky
+//
+
+package server_test
 
 import (
 	"io"
@@ -6,35 +18,38 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+
+	"github.com/tisnik/svitava-go/server"
 )
 
 func TestStaticIconHandler(t *testing.T) {
-	// Create a new HTTPServer instance
-	srv := HTTPServer{}
+	// Create a new dummy HTTPServer instance
+	srv := server.HTTPServer{}
 
 	// Create a request to the handler
-	req, _ := http.NewRequest("GET", "/icons/new.svg", nil)
-	req.Header.Set("Accept", "text/css")
+	request, _ := http.NewRequest("GET", "/icons/new.svg", nil)
+	request.Header.Set("Accept", "text/css")
 
 	// Create a response recorder
 	recorder := httptest.NewRecorder()
 
 	// Call the handler
-	srv.staticIconHandler(recorder, req)
+	srv.StaticIconHandler(recorder, request)
 
-	// Check status code
+	// Check the status code
 	if recorder.Code != http.StatusOK {
-		t.Errorf("Expected 200 OK, got %d", recorder.Code)
+		t.Errorf("Expected status code %d, got %d", http.StatusOK, recorder.Code)
 	}
 
-	// Check content type
+	// Check the content type header
 	expectedContentType := "image/svg+xml"
-	if recorder.Header().Get("Content-Type") != expectedContentType {
-		t.Errorf("Expected Content-Type %s, got %s", expectedContentType, recorder.Header().Get("Content-Type"))
+	actualContentType := recorder.Header().Get("Content-Type")
+	if actualContentType != expectedContentType {
+		t.Errorf("Expected Content-Type %s, got %s", expectedContentType, actualContentType)
 	}
 
 	// Check the response body
-	expectedBody, err := StaticIcons.ReadFile("icons/new.svg")
+	expectedBody, err := server.StaticIcons.ReadFile("icons/new.svg")
 	if err != nil {
 		t.Fatal(err)
 		return
@@ -50,22 +65,21 @@ func TestInvalidIconPath(t *testing.T) {
 	log.SetOutput(io.Discard)
 	defer log.SetOutput(oldOutput)
 
-	// Create a new HTTPServer instance
-	srv := HTTPServer{}
+	// Create a new dummy HTTPServer instance
+	srv := server.HTTPServer{}
 
 	// Create a request to the handler
-	req, _ := http.NewRequest("GET", "/icons/invalid.svg", nil)
-	req.Header.Set("Accept", "text/css")
+	request, _ := http.NewRequest("GET", "/icons/invalid.svg", nil)
+	request.Header.Set("Accept", "text/css")
 
 	// Create a response recorder
 	recorder := httptest.NewRecorder()
 
 	// Call the handler
-	srv.staticIconHandler(recorder, req)
+	srv.StaticIconHandler(recorder, request)
 
 	// Check status code
 	if recorder.Code != http.StatusNotFound {
 		t.Errorf("Expected 404 Not Found, got %d", recorder.Code)
 	}
-
 }

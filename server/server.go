@@ -120,7 +120,7 @@ func (s HTTPServer) Serve() {
 	http.HandleFunc("/gallery", s.galleryPageHandler)
 	http.HandleFunc("/settings", s.settingsPageHandler)
 	http.HandleFunc("/svitava.css", s.styleSheetHandler)
-	http.HandleFunc("/icons/{name}", s.staticIconHandler)
+	http.HandleFunc("/icons/{name}", s.StaticIconHandler)
 	http.HandleFunc("/image/new_fractal/{path}", s.staticImageHandler)
 	http.HandleFunc("/mandelbrot", s.mandelbrotPageHandler)
 	http.HandleFunc("/complex", s.complexFractalsPageHandler)
