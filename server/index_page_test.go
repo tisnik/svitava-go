@@ -19,26 +19,29 @@ import (
 )
 
 func TestIndexPageHandler(t *testing.T) {
-	// Create a dummy HTTPServer instance
-	s := &HTTPServer{}
+	// Create a new dummy HTTPServer instance
+	srv := HTTPServer{}
 
-	// Create a request and response recorder
-	req, _ := http.NewRequest("GET", "localhost:8080/", nil)
+	// Create a request to the handler
+	request, _ := http.NewRequest("GET", "localhost:8080/", nil)
+	request.Header.Set("Accept", "text/html")
+
+	// Create a response recorder
 	recorder := httptest.NewRecorder()
 
 	// Call the handler
-	s.indexPageHandler(recorder, req)
+	srv.indexPageHandler(recorder, request)
 
 	// Check the status code
 	if recorder.Code != http.StatusOK {
 		t.Errorf("Expected status code %d, got %d", http.StatusOK, recorder.Code)
 	}
 
-	// Check Content-Type header
+	// Check the content type header
 	expectedContentType := "text/html; charset=utf-8"
 	actualContentType := recorder.Header().Get("Content-Type")
 	if actualContentType != expectedContentType {
-		t.Errorf("Expected Content-Type %q, got %q", expectedContentType, actualContentType)
+		t.Errorf("Expected Content-Type %s, got %s", expectedContentType, actualContentType)
 	}
 
 	// Check the response body matches indexPage
