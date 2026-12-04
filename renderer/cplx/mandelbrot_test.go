@@ -107,3 +107,36 @@ func TestCalcMandelbrotCenter(t *testing.T) {
 	// check escape time for pixel in the center
 	checkPixelValue(t, image, testImageWidth/2, testImageHeight/2, 100)
 }
+
+// Check escape time for pixel in corners.
+//
+// This test verifies that the four corner pixels of the generated image
+// have an escape time of 1, indicating they are outside the Mandelbrot set.
+func TestCalcMandelbrotComplexCorners(t *testing.T) {
+	// test case 1: Points outside Mandelbrot set (should escape quickly)
+	params := getStandardMandelbrotFractalParameters()
+
+	// construct image to where the fractal should be rendered
+	image := mustCreateDeepImage(t)
+
+	// render the fractal
+	cplx.CalcMandelbrotComplex(params, image)
+
+	// check escape time for pixel in corners
+	checkCorners(t, image)
+}
+
+// Check escape time for pixel in center of the Mandelbrot set.
+func TestCalcMandelbrotComplexCenter(t *testing.T) {
+	// Test case 2: Point inside Mandelbrot set (should take more iterations)
+	params := getStandardMandelbrotFractalParameters()
+
+	// construct image to where the fractal should be rendered
+	image := mustCreateDeepImage(t)
+
+	// render the fractal
+	cplx.CalcMandelbrotComplex(params, image)
+
+	// check escape time for pixel in the center
+	checkPixelValue(t, image, testImageWidth/2, testImageHeight/2, 100)
+}
