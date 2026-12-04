@@ -119,7 +119,7 @@ func (s HTTPServer) Serve() {
 	http.HandleFunc("/new-fractal", s.newFractalPageHandler)
 	http.HandleFunc("/gallery", s.galleryPageHandler)
 	http.HandleFunc("/settings", s.settingsPageHandler)
-	http.HandleFunc("/svitava.css", s.styleSheetHandler)
+	http.HandleFunc("/svitava.css", s.StyleSheetHandler)
 	http.HandleFunc("/icons/{name}", s.StaticIconHandler)
 	http.HandleFunc("/scripts/{name}", s.scriptsHandler)
 	http.HandleFunc("/image/new_fractal/{path}", s.staticImageHandler)

@@ -25,9 +25,9 @@ import (
 // Stylesheet
 //
 //go:embed svitava.css
-var svitavaStylesheet string
+var SvitavaStylesheet string
 
-func (s HTTPServer) styleSheetHandler(writer http.ResponseWriter, r *http.Request) {
+func (s HTTPServer) StyleSheetHandler(writer http.ResponseWriter, r *http.Request) {
 	writer.Header().Set("Content-Type", "text/css; charset=utf-8")
-	io.WriteString(writer, svitavaStylesheet)
+	io.WriteString(writer, SvitavaStylesheet)
 }

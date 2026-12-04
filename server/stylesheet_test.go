@@ -10,27 +10,29 @@
 //      Pavel Tisnovsky
 //
 
-package server
+package server_test
 
 import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+
+	"github.com/tisnik/svitava-go/server"
 )
 
 func TestStyleSheetHandler(t *testing.T) {
 	// Create a new dummy HTTPServer instance
-	srv := HTTPServer{}
+	srv := server.HTTPServer{}
 
 	// Create a request to the handler
-	request, _ := http.NewRequest("GET", "/styles.css", nil)
+	request, _ := http.NewRequest("GET", "/svitava.css", nil)
 	request.Header.Set("Accept", "text/css")
 
 	// Create a response recorder
 	recorder := httptest.NewRecorder()
 
 	// Call the handler
-	srv.styleSheetHandler(recorder, request)
+	srv.StyleSheetHandler(recorder, request)
 
 	// Check the status code
 	if recorder.Code != http.StatusOK {
@@ -45,7 +47,7 @@ func TestStyleSheetHandler(t *testing.T) {
 	}
 
 	// Check the response body matches stylesheet
-	expectedBody := svitavaStylesheet
+	expectedBody := server.SvitavaStylesheet
 	actualBody := recorder.Body.String()
 	if actualBody != expectedBody {
 		t.Errorf("Expected body %q, got %q", expectedBody, actualBody)
