@@ -15,13 +15,14 @@ package main
 import (
 	"flag"
 	"fmt"
-	"log"
+	"log/slog"
 	"os"
 	"slices"
 	"time"
 
 	"github.com/tisnik/svitava-go/configuration"
 	"github.com/tisnik/svitava-go/image"
+	"github.com/tisnik/svitava-go/log"
 	"github.com/tisnik/svitava-go/palettes"
 	"github.com/tisnik/svitava-go/renderer"
 	"github.com/tisnik/svitava-go/server"
@@ -34,10 +35,10 @@ const (
 )
 
 func runInDemoMode() {
-	log.Println("Starting demo mode: render all fractals available")
+	slog.Info("Starting demo mode: render all fractals available")
 
 	palette, err := palettes.LoadTextRGBPalette("data/blues.map")
-	log.Println("Color palette loaded")
+	slog.Info("Color palette loaded")
 
 	resolution := image.Resolution{
 		Width:  512,
@@ -47,11 +48,11 @@ func runInDemoMode() {
 	r := renderer.NewSingleGoroutineRenderer()
 
 	parameters, err := params.LoadFractalParameters("data/complex_fractals.toml")
-	log.Printf("Fractal configuration:  %v  %v", parameters, err)
+	slog.Info("Fractal configuration:  %v  %v", parameters, err)
 
 	var writer image.Writer
 	writer = image.NewBMPImageWriter()
-	log.Println("BMP image writer initialized")
+	slog.Info("BMP image writer initialized")
 
 	fractals := []string{
 		"Classic Mandelbrot set",
@@ -68,17 +69,17 @@ func runInDemoMode() {
 	}
 
 	for _, fractal := range fractals {
-		log.Println("Rendering", fractal, "started")
+		slog.Info("Rendering", fractal, "started")
 		t1 := time.Now()
 		img := r.RenderComplexFractal(resolution, parameters[fractal], palette)
 		writer.WriteImage(fractal+".bmp", img)
 		t2 := time.Now()
-		log.Println("Rendering", fractal, "finished in", t2.Sub(t1))
+		slog.Info("Rendering", fractal, "finished in", t2.Sub(t1))
 	}
 }
 
 func runInServerMode(port uint) {
-	log.Println("Starting server")
+	slog.Info("Starting server")
 	r := renderer.NewSingleGoroutineRenderer()
 	server := server.NewHTTPServer(port, r)
 	server.Serve()
@@ -99,6 +100,10 @@ func listAllFractals() {
 	}
 }
 
+func init() {
+	slog.SetDefault(slog.New(log.New(slog.LevelDebug)))
+}
+
 func main() {
 	var width uint
 	var height uint
@@ -116,7 +121,7 @@ func main() {
 		println("Unable to load configuration")
 		os.Exit(1)
 	}
-	log.Println("Configuration:", configuration)
+	slog.Info("Configuration:", configuration)
 
 	flag.UintVar(&width, "w", 0, "image width (shorthand)")
 	flag.UintVar(&width, "width", 0, "image width")
