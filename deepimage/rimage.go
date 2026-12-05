@@ -28,7 +28,7 @@ func NewRImage(resolution Resolution) RImage {
 	return rimage
 }
 
-func (image *RImage) minMax(width, height uint) (float64, float64) {
+func (image *RImage) MinMax(width, height uint) (float64, float64) {
 	min := float64(math.Inf(1))
 	max := float64(math.Inf(-1))
 

@@ -66,7 +66,7 @@ func (image *Image) RImage2IImage() {
 	width := r.Width
 	height := r.Height
 
-	min, max := image.R.minMax(width, height)
+	min, max := image.R.MinMax(width, height)
 	k := 255.0 / (max - min)
 
 	for y := uint(0); y < height; y++ {
@@ -89,7 +89,7 @@ func (image *Image) RImage2IImageWithFactor(maxFactor float64) {
 	width := r.Width
 	height := r.Height
 
-	min, max := image.R.minMax(width, height)
+	min, max := image.R.MinMax(width, height)
 	max *= maxFactor
 	k := 255.0 / (max - min)
 
