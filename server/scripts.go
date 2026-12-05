@@ -36,7 +36,7 @@ var Scripts embed.FS
 //
 // If the icon cannot be found or read, it logs the error and returns a 404
 // Not Found.
-func (s HTTPServer) scriptsHandler(w http.ResponseWriter, r *http.Request) {
+func (s HTTPServer) ScriptsHandler(w http.ResponseWriter, r *http.Request) {
 	path := r.URL.String()
 
 	// construct proper image name from provided path
