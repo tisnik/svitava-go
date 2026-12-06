@@ -7,8 +7,14 @@ import (
 	"os"
 )
 
+const timeFormat = "2006-01-02 15:04:05"
+
 type ColorHandler struct {
 	minLevel slog.Level
+}
+
+func init() {
+	slog.SetDefault(slog.New(New(slog.LevelDebug)))
 }
 
 func New(minLevel slog.Level) *ColorHandler {
@@ -20,22 +26,34 @@ func (h *ColorHandler) Enabled(_ context.Context, level slog.Level) bool {
 }
 
 func (h *ColorHandler) Handle(_ context.Context, r slog.Record) error {
-	color := "\033[0m"
+	color := reset
 	switch {
 	case r.Level >= slog.LevelError:
-		color = "\033[31m" // red
+		color = red
 	case r.Level >= slog.LevelWarn:
-		color = "\033[33m" // yellow
+		color = yellow
 	case r.Level <= slog.LevelDebug:
-		color = "\033[90m" // gray
+		color = gray
 	case r.Level >= slog.LevelInfo:
-		color = "\033[32m" // green
+		color = green
 	}
 
-	_, err := fmt.Fprintf(os.Stderr, "%s%s\t%s\033[0m\n",
-		color, r.Level, r.Message)
+	_, err := fmt.Fprintf(os.Stderr, "%s  %s%s\t%s",
+		r.Time.Format(timeFormat), color, r.Level, r.Message)
+
+	r.Attrs(func(a slog.Attr) bool {
+		a.Value = a.Value.Resolve()
+		fmt.Fprintf(os.Stderr, " %s%s=%s%v", cyan, a.Key, magenta, a.Value)
+		return true
+	})
+	fmt.Fprintln(os.Stderr, reset)
 	return err
 }
 
-func (h *ColorHandler) WithAttrs([]slog.Attr) slog.Handler { return h }
-func (h *ColorHandler) WithGroup(string) slog.Handler      { return h }
+func (h *ColorHandler) WithAttrs([]slog.Attr) slog.Handler {
+	return h
+}
+
+func (h *ColorHandler) WithGroup(string) slog.Handler {
+	return h
+}
