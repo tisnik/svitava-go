@@ -15,14 +15,8 @@ package cplx_test
 import (
 	"testing"
 
-	"github.com/tisnik/svitava-go/deepimage"
 	"github.com/tisnik/svitava-go/params"
 	"github.com/tisnik/svitava-go/renderer/cplx"
-)
-
-const (
-	testImageWidth  = 10
-	testImageHeight = 10
 )
 
 // Returns standard parameters for Mandelbrot fractal generation.
@@ -46,35 +40,6 @@ func getStandardMandelbrotFractalParameters() params.FractalParameter {
 	}
 }
 
-// Creates a new DeepImage instance with specified constant size.
-//
-// Fails the test if image creation fails.
-func mustCreateDeepImage(t *testing.T) deepimage.Image {
-	image, err := deepimage.New(testImageWidth, testImageHeight)
-	if err != nil {
-		t.Fail()
-	}
-	return image
-}
-
-// Verify that the pixel at (x, y) has the expected escape time value
-func checkPixelValue(t *testing.T, image deepimage.Image, x, y int, value int) {
-	if image.I[y][x] != deepimage.IPixel(value) {
-		t.Errorf("Expected escape time %d at (%d,%d), got %d", value, x, y, image.I[0][0])
-	}
-}
-
-// Check escape time for pixel in corners.
-//
-// This helper function verifies that all four corner pixels of the image
-// have an escape time of 1, confirming they are outside the Mandelbrot set.
-func checkCorners(t *testing.T, image deepimage.Image) {
-	checkPixelValue(t, image, 0, 0, 1)
-	checkPixelValue(t, image, testImageWidth-1, 0, 1)
-	checkPixelValue(t, image, 0, testImageHeight-1, 1)
-	checkPixelValue(t, image, testImageWidth-1, testImageHeight-1, 1)
-}
-
 // Check escape time for pixel in corners.
 //
 // This test verifies that the four corner pixels of the generated image
@@ -90,7 +55,7 @@ func TestCalcMandelbrotCorners(t *testing.T) {
 	cplx.CalcMandelbrot(params, image)
 
 	// check escape time for pixel in corners
-	checkCorners(t, image)
+	checkCorners(t, image, 1)
 }
 
 // Check escape time for pixel in center of the Mandelbrot set.
@@ -123,7 +88,7 @@ func TestCalcMandelbrotComplexCorners(t *testing.T) {
 	cplx.CalcMandelbrotComplex(params, image)
 
 	// check escape time for pixel in corners
-	checkCorners(t, image)
+	checkCorners(t, image, 1)
 }
 
 // Check escape time for pixel in center of the Mandelbrot set.
