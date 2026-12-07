@@ -22,7 +22,7 @@ import (
 
 	"github.com/tisnik/svitava-go/configuration"
 	"github.com/tisnik/svitava-go/image"
-	"github.com/tisnik/svitava-go/log"
+	_ "github.com/tisnik/svitava-go/log"
 	"github.com/tisnik/svitava-go/palettes"
 	"github.com/tisnik/svitava-go/renderer"
 	"github.com/tisnik/svitava-go/server"
@@ -48,7 +48,7 @@ func runInDemoMode() {
 	r := renderer.NewSingleGoroutineRenderer()
 
 	parameters, err := params.LoadFractalParameters("data/complex_fractals.toml")
-	slog.Info("Fractal configuration:  %v  %v", parameters, err)
+	slog.Info("Fractal configuration", "parameters", parameters, "error", err)
 
 	var writer image.Writer
 	writer = image.NewBMPImageWriter()
@@ -74,7 +74,7 @@ func runInDemoMode() {
 		img := r.RenderComplexFractal(resolution, parameters[fractal], palette)
 		writer.WriteImage(fractal+".bmp", img)
 		t2 := time.Now()
-		slog.Info("Rendering", fractal, "finished in", t2.Sub(t1))
+		slog.Info("Rendering", "fractal", fractal, "finished in", t2.Sub(t1))
 	}
 }
 
@@ -101,7 +101,6 @@ func listAllFractals() {
 }
 
 func init() {
-	slog.SetDefault(slog.New(log.New(slog.LevelDebug)))
 }
 
 func main() {
@@ -121,7 +120,7 @@ func main() {
 		println("Unable to load configuration")
 		os.Exit(1)
 	}
-	slog.Info("Configuration:", configuration)
+	slog.Info("Configuration loaded", "configuration", configuration)
 
 	flag.UintVar(&width, "w", 0, "image width (shorthand)")
 	flag.UintVar(&width, "width", 0, "image width")
