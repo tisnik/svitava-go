@@ -16,8 +16,9 @@ import (
 	_ "embed"
 	"fmt"
 	"image/png"
-	"log"
+	"log/slog"
 	"net/http"
+	"os"
 
 	"github.com/tisnik/svitava-go/image"
 	"github.com/tisnik/svitava-go/palettes"
@@ -112,7 +113,7 @@ func (s HTTPServer) fractalImageHandler(w http.ResponseWriter, r *http.Request) 
 
 // Serve method starts HTTP server that provides all static and dynamic data
 func (s HTTPServer) Serve() {
-	log.Printf("Starting server on port %d", s.port)
+	slog.Info("Starting server", "port", s.port)
 	/* http.Handle("/", http.FileServer(http.Dir("web-content/"))) */
 
 	http.HandleFunc("/", s.indexPageHandler)
@@ -133,6 +134,7 @@ func (s HTTPServer) Serve() {
 	addr := fmt.Sprintf(":%d", s.port)
 	err := http.ListenAndServe(addr, nil)
 	if err != nil {
-		log.Fatal(err)
+		slog.Error("Unable to listen+serve", "error", err)
+		os.Exit(1)
 	}
 }
