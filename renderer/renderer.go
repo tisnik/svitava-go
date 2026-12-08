@@ -14,7 +14,7 @@ package renderer
 
 import (
 	"image"
-	"log"
+	"log/slog"
 
 	"github.com/tisnik/svitava-go/deepimage"
 	im "github.com/tisnik/svitava-go/image"
@@ -26,7 +26,7 @@ import (
 )
 
 func init() {
-	log.Println("Renderer: init")
+	slog.Info("Renderer: init")
 }
 
 type Renderer interface {
