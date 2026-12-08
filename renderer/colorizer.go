@@ -12,8 +12,8 @@
 
 package renderer
 
-import "log"
+import "log/slog"
 
 func init() {
-	log.Println("Colorizer: init")
+	slog.Info("Colorizer: init")
 }
