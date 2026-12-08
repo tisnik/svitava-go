@@ -23,26 +23,38 @@ func CalcMandelbrotZ4(
 	params params.FractalParameter,
 	image deepimage.Image) {
 
-	var cy float64 = -1.5
+	stepX, stepY := getSteps(params, image)
+
+	// map each pixel to a point c in the configured complex-plane bounds.
+	cy := params.Ymin
 	for y := uint(0); y < image.Resolution.Height; y++ {
-		var cx float64 = -1.5
+		// start each row at the minimum X coordinate.
+		cx := params.Xmin
 		for x := uint(0); x < image.Resolution.Width; x++ {
+			// start the recurrence at the configured initial value z₀.
 			var c complex128 = complex(cx, cy)
 			var z complex128 = complex(params.Cx0, params.Cy0)
 			var i uint
+
+			// compare |z|² with the configured bailout value before each update.
 			for i < params.Maxiter {
 				zx := real(z)
 				zy := imag(z)
-				if zx*zx+zy*zy > 4.0 {
+				if zx*zx+zy*zy > float64(params.Bailout) {
 					break
 				}
 				z = z*z*z*z + c
 				i++
 			}
+
+			// store the final complex value and the pixel's intensity index.
 			image.Z[y][x] = deepimage.ZPixel(z)
 			image.I[y][x] = deepimage.IPixel(calcIndex(params, i))
-			cx += 3.0 / float64(image.Resolution.Width)
+
+			// move to the next pixel's X coordinate.
+			cx += stepX
 		}
-		cy += 3.0 / float64(image.Resolution.Height)
+		// move to the next pixel's Y coordinate.
+		cy += stepY
 	}
 }
