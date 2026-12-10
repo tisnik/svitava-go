@@ -28,8 +28,6 @@ const (
 
 func BenchmarkCalcMandelbrot(b *testing.B) {
 	params := params.FractalParameter{
-		Cx0:     0,
-		Cy0:     0,
 		Xmin:    -2.0,
 		Ymin:    -2.0,
 		Xmax:    2.0,
@@ -54,8 +52,6 @@ func BenchmarkCalcMandelbrot(b *testing.B) {
 
 func BenchmarkCalcMandelbrotComplex(b *testing.B) {
 	params := params.FractalParameter{
-		Cx0:     0,
-		Cy0:     0,
 		Xmin:    -2.0,
 		Ymin:    -2.0,
 		Xmax:    2.0,
@@ -88,8 +84,6 @@ func BenchmarkCalcJulia(b *testing.B) {
 		Ymax:    2.0,
 		Maxiter: MAXITER,
 		Bailout: 4,
-		Cx0:     0.0,
-		Cy0:     0.0,
 		Palette: params.Palette{
 			Shift: 0,
 			Slope: 1,
