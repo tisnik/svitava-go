@@ -40,6 +40,26 @@ func getStandardMandelbrotFractalParameters() params.FractalParameter {
 	}
 }
 
+// Returns parameters for Mandelbrot fractal generation with negative slope value.
+//
+// It allow us to check the index calculation pattern.
+func getSpecificIndexMandelbrotFractalParameters() params.FractalParameter {
+	return params.FractalParameter{
+		Xmin:    -2.0,
+		Ymin:    -2.0,
+		Xmax:    2.0,
+		Ymax:    2.0,
+		Maxiter: 100,
+		Bailout: 4,
+		Cx0:     0.0,
+		Cy0:     0.0,
+		Palette: params.Palette{
+			Shift: 0,
+			Slope: -10,
+		},
+	}
+}
+
 // Check escape time for pixel in corners.
 //
 // This test verifies that the four corner pixels of the generated image
@@ -71,6 +91,24 @@ func TestCalcMandelbrotCenter(t *testing.T) {
 
 	// check escape time for pixel in the center
 	checkPixelValue(t, image, testImageWidth/2, testImageHeight/2, 100)
+}
+
+// Check escape time for pixel in corners.
+//
+// This test verifies that the four corner pixels of the generated image
+// have an escape time of 1, indicating they are outside the Mandelbrot set.
+func TestCalcMandelbrotIndexCalculation(t *testing.T) {
+	// test case 1: Points outside Mandelbrot set (should escape quickly)
+	params := getSpecificIndexMandelbrotFractalParameters()
+
+	// construct image to where the fractal should be rendered
+	image := mustCreateDeepImage(t)
+
+	// render the fractal
+	cplx.CalcMandelbrot(params, image)
+
+	// check escape time for pixel in corners
+	checkCorners(t, image, 0)
 }
 
 // Check escape time for pixel in corners.
