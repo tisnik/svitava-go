@@ -28,15 +28,15 @@ import (
 //go:embed images/*.png
 var StaticImages embed.FS
 
-// staticIconHandler serves a SVG icon from the embedded static icon bundle.
+// StaticImage serves a PNG and JPEG images from the embedded static image bundle.
 //
 // It maps requests under /images/ to files in the images/ directory, reads the
 // requested file from StaticImages, and writes it to the response with a
-// Content-Type of image/svg+xml.
+// Content-Type of image/png.
 //
 // If the icon cannot be found or read, it logs the error and returns a 404
 // Not Found.
-func (s HTTPServer) staticImageHandler(w http.ResponseWriter, r *http.Request) {
+func (s HTTPServer) StaticImageHandler(w http.ResponseWriter, r *http.Request) {
 	path := r.URL.String()
 
 	// construct proper image name from provided path
