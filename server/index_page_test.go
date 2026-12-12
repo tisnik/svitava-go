@@ -10,17 +10,19 @@
 //      Pavel Tisnovsky
 //
 
-package server
+package server_test
 
 import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+
+	"github.com/tisnik/svitava-go/server"
 )
 
 func TestIndexPageHandler(t *testing.T) {
 	// Create a new dummy HTTPServer instance
-	srv := HTTPServer{}
+	srv := server.HTTPServer{}
 
 	// Create a request to the handler
 	request, _ := http.NewRequest("GET", "localhost:8080/", nil)
@@ -30,7 +32,7 @@ func TestIndexPageHandler(t *testing.T) {
 	recorder := httptest.NewRecorder()
 
 	// Call the handler
-	srv.indexPageHandler(recorder, request)
+	srv.IndexPageHandler(recorder, request)
 
 	// Check the status code
 	if recorder.Code != http.StatusOK {
@@ -45,7 +47,7 @@ func TestIndexPageHandler(t *testing.T) {
 	}
 
 	// Check the response body matches indexPage
-	expectedBody := indexPage
+	expectedBody := server.IndexPage
 	actualBody := recorder.Body.String()
 	if actualBody != expectedBody {
 		t.Errorf("Expected body %q, got %q", expectedBody, actualBody)
