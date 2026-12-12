@@ -116,7 +116,7 @@ func (s HTTPServer) Serve() {
 	slog.Info("Starting server", "port", s.port)
 	/* http.Handle("/", http.FileServer(http.Dir("web-content/"))) */
 
-	http.HandleFunc("/", s.indexPageHandler)
+	http.HandleFunc("/", s.IndexPageHandler)
 	http.HandleFunc("/new-fractal", s.newFractalPageHandler)
 	http.HandleFunc("/gallery", s.galleryPageHandler)
 	http.HandleFunc("/settings", s.settingsPageHandler)

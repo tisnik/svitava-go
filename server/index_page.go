@@ -25,9 +25,9 @@ import (
 // HTML pages, templates, and part of pages
 //
 //go:embed index_page.html
-var indexPage string
+var IndexPage string
 
-func (s HTTPServer) indexPageHandler(writer http.ResponseWriter, r *http.Request) {
+func (s HTTPServer) IndexPageHandler(writer http.ResponseWriter, r *http.Request) {
 	writer.Header().Set("Content-Type", "text/html; charset=utf-8")
-	io.WriteString(writer, indexPage)
+	io.WriteString(writer, IndexPage)
 }
