@@ -20,6 +20,7 @@ import (
 	im "github.com/tisnik/svitava-go/image"
 	"github.com/tisnik/svitava-go/palettes"
 	"github.com/tisnik/svitava-go/params"
+	"github.com/tisnik/svitava-go/renderer/IFS"
 	"github.com/tisnik/svitava-go/renderer/attractors_2d"
 	"github.com/tisnik/svitava-go/renderer/cplx"
 	"github.com/tisnik/svitava-go/renderer/textures"
@@ -30,7 +31,7 @@ func init() {
 }
 
 type Renderer interface {
-	RenderComplexFractal(resolution im.Resolution, params params.FractalParameter, palette palettes.Palette) image.Image
+	RenderFractal(resolution im.Resolution, params params.FractalParameter, palette palettes.Palette) image.Image
 }
 
 type SingleGoroutineRenderer struct {
@@ -61,7 +62,7 @@ func render(width uint, height uint, params params.FractalParameter, palette pal
 	return deepImage.RGBA
 }
 
-func (r SingleGoroutineRenderer) RenderComplexFractal(
+func (r SingleGoroutineRenderer) RenderFractal(
 	resolution im.Resolution,
 	params params.FractalParameter,
 	palette palettes.Palette) image.Image {
@@ -100,6 +101,7 @@ func (r SingleGoroutineRenderer) RenderComplexFractal(
 		"hopalong":          attractors_2d.CalcHopalongAttractor,
 		"jason_rampe_1":     attractors_2d.CalcJasonRampe1Attractor,
 		"jason_rampe_2":     attractors_2d.CalcJasonRampe2Attractor,
+		"IFS":               IFS.CalcIFS,
 	}
 
 	function, exists := functions[params.Type]
