@@ -32,6 +32,7 @@ func CalcJasonRampe1Attractor(
 	width := image.Resolution.Width
 	height := image.Resolution.Height
 
+	// TODO: need to be put into configuration
 	settleDownPoints := 100
 	maxHits := 200.0
 
