@@ -48,10 +48,6 @@ func NewHTTPServer(port uint, renderer renderer.Renderer) Server {
 	}
 }
 
-func (s HTTPServer) newFractalPageHandler(w http.ResponseWriter, r *http.Request) {
-	http.ServeFile(w, r, "web-content/new_fractal.html")
-}
-
 func (s HTTPServer) galleryPageHandler(w http.ResponseWriter, r *http.Request) {
 }
 
@@ -104,7 +100,7 @@ func (s HTTPServer) fractalImageHandler(w http.ResponseWriter, r *http.Request) 
 	parametersMap, _ := params.LoadFractalParameters(ParameterFileName)
 
 	if parameters, found := parametersMap[fractalName]; found {
-		img := s.renderer.RenderComplexFractal(resolution, parameters, palette)
+		img := s.renderer.RenderFractal(resolution, parameters, palette)
 		png.Encode(w, img)
 		return
 	}
@@ -117,7 +113,8 @@ func (s HTTPServer) Serve() {
 	/* http.Handle("/", http.FileServer(http.Dir("web-content/"))) */
 
 	http.HandleFunc("/", s.IndexPageHandler)
-	http.HandleFunc("/new-fractal", s.newFractalPageHandler)
+	http.HandleFunc("/main-menu", s.MainMenuHandler)
+	http.HandleFunc("/new-fractal", s.NewFractalHandler)
 	http.HandleFunc("/gallery", s.galleryPageHandler)
 	http.HandleFunc("/settings", s.settingsPageHandler)
 	http.HandleFunc("/svitava.css", s.StyleSheetHandler)
