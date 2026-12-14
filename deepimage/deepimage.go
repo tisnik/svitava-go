@@ -18,6 +18,8 @@ import (
 	"github.com/tisnik/svitava-go/palettes"
 )
 
+// Image holds the resolution, intermediate image data, and rendered RGBA
+// pixels for an image created by any renderer.
 type Image struct {
 	Resolution Resolution
 	Z          ZImage
@@ -26,6 +28,10 @@ type Image struct {
 	RGBA       *image.NRGBA
 }
 
+// New creates an Image with the specified width and height.
+//
+// It returns an error if the requested dimensions cannot be used to create
+// a Resolution.
 func New(width uint, height uint) (Image, error) {
 	resolution, err := NewResolution(width, height)
 
@@ -41,6 +47,9 @@ func New(width uint, height uint) (Image, error) {
 	}, nil
 }
 
+// ApplyPalette converts the image's intensity/iteration values in I to RGBA
+// pixels using the provided palette. The resulting pixels are stored in the
+// Image's RGBA field.
 func (i *Image) ApplyPalette(palette palettes.Palette) {
 	r := i.Resolution
 	i.RGBA = image.NewNRGBA(image.Rect(0, 0, int(r.Width), int(r.Height)))
@@ -61,6 +70,9 @@ func (i *Image) ApplyPalette(palette palettes.Palette) {
 	}
 }
 
+// RImage2IImage scales the values in R to the 0–255 range and stores the
+// resulting intensity values in I. It also stores each pixel's coordinates
+// as a complex value in Z.
 func (image *Image) RImage2IImage() {
 	r := image.Resolution
 	width := r.Width
@@ -84,6 +96,10 @@ func (image *Image) RImage2IImage() {
 	}
 }
 
+// RImage2IImageWithFactor scales the values in R to the 0–255 range using
+// max multiplied by maxFactor as the upper bound, then stores the resulting
+// intensity values in I. It also stores each pixel's coordinates as a complex
+// value in Z.
 func (image *Image) RImage2IImageWithFactor(maxFactor float64) {
 	r := image.Resolution
 	width := r.Width
