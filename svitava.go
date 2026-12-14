@@ -16,7 +16,6 @@ import (
 	"flag"
 	"fmt"
 	"log/slog"
-	"os"
 	"slices"
 	"time"
 
@@ -38,6 +37,11 @@ func runInDemoMode() {
 	slog.Info("Starting demo mode: render all fractals available")
 
 	palette, err := palettes.LoadTextRGBPalette("data/blues.map")
+	if err != nil {
+		slog.Error("Unable to load palette")
+		return
+	}
+
 	slog.Info("Color palette loaded")
 
 	resolution := image.Resolution{
@@ -47,6 +51,30 @@ func runInDemoMode() {
 
 	r := renderer.NewSingleGoroutineRenderer()
 
+	//renderComplexFractals(r, palette, resolution)
+	renderIFS(r, palette, resolution)
+
+}
+
+func renderIFS(r renderer.Renderer, palette palettes.Palette, resolution image.Resolution) {
+	parameters, err := params.LoadFractalParameters("data/IFS.toml")
+	slog.Info("Fractal configuration", "parameters", parameters, "error", err)
+
+	var writer image.Writer
+	writer = image.NewBMPImageWriter()
+	slog.Info("BMP image writer initialized")
+
+	fractal := "Spiral"
+
+	slog.Info("Rendering", "Spiral", "started")
+	t1 := time.Now()
+	img := r.RenderFractal(resolution, parameters[fractal], palette)
+	writer.WriteImage("IFS.bmp", img)
+	t2 := time.Now()
+	slog.Info("Rendering", "fractal", fractal, "finished in", t2.Sub(t1))
+}
+
+func renderComplexFractals(r renderer.Renderer, palette palettes.Palette, resolution image.Resolution) {
 	parameters, err := params.LoadFractalParameters("data/complex_fractals.toml")
 	slog.Info("Fractal configuration", "parameters", parameters, "error", err)
 
@@ -71,7 +99,7 @@ func runInDemoMode() {
 	for _, fractal := range fractals {
 		slog.Info("Rendering", fractal, "started")
 		t1 := time.Now()
-		img := r.RenderComplexFractal(resolution, parameters[fractal], palette)
+		img := r.RenderFractal(resolution, parameters[fractal], palette)
 		writer.WriteImage(fractal+".bmp", img)
 		t2 := time.Now()
 		slog.Info("Rendering", "fractal", fractal, "finished in", t2.Sub(t1))
@@ -115,12 +143,13 @@ func main() {
 	var fractal string
 	var listFractals bool
 
-	configuration, err := configuration.LoadConfiguration(CONFIG_FILE_NAME)
+	loadedConfiguration, err := configuration.LoadConfiguration(CONFIG_FILE_NAME)
 	if err != nil {
-		println("Unable to load configuration")
-		os.Exit(1)
+		slog.Error("Unable to load configuration")
+		loadedConfiguration = configuration.DefaultConfiguration()
+		slog.Info("Using default configuration")
 	}
-	slog.Info("Configuration loaded", "configuration", configuration)
+	slog.Info("Configuration loaded", "configuration", loadedConfiguration)
 
 	flag.UintVar(&width, "w", 0, "image width (shorthand)")
 	flag.UintVar(&width, "width", 0, "image width")
