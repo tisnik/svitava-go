@@ -68,3 +68,20 @@ func LoadConfiguration(configFileName string) (Configuration, error) {
 	}
 	return configuration, nil
 }
+
+// DefaultConfiguration returns the application's default server, logging, and
+// rendering settings.
+func DefaultConfiguration() Configuration {
+	return Configuration{
+		ServerConfiguration: ServerConfiguration{
+			Address: ":8080",
+		},
+		LoggingConfiguration: LoggingConfiguration{
+			Debug: true,
+		},
+		RenderingConfiguration: RenderingConfiguration{
+			ImageFormat: "png",
+			BinaryPPM:   false,
+		},
+	}
+}
