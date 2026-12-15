@@ -44,6 +44,7 @@ B = 0.99
 scale = 40
 x_offset = 20
 y_offset = 5
+settle_down = 100
 
 [[fractal]]
 name = "De Jong"
@@ -56,6 +57,7 @@ D = -2.20
 scale = 80
 x_offset = 80
 y_offset = -40
+settle_down = 100
 
 [[fractal]]
 name = "Fractal Dream"
@@ -68,6 +70,7 @@ D = 0.74
 scale = 70
 x_offset = 0
 y_offset = 0
+settle_down = 100
 
 [[fractal]]
 name = "Hopalong"
@@ -80,3 +83,11 @@ scale = 2
 x_offset = 0
 y_offset = 0
 
+[[fractal]]
+name = "Spiral"
+type = "IFS"
+maxiter = 200000
+scale = 30
+x_offset = 0.0
+y_offset =-150.0
+settle_down = 100

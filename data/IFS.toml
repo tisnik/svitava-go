@@ -1,0 +1,8 @@
+[[fractal]]
+name = "Spiral"
+type = "IFS"
+maxiter = 30000
+scale = 30
+x_offset = 0.0
+y_offset =-150.0
+settle_down = 100

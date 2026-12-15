@@ -75,6 +75,9 @@ type FractalParameter struct {
 	Scale   float64 `toml:"scale"`
 	XOffset float64 `toml:"x_offset"`
 	YOffset float64 `toml:"y_offset"`
+
+	// Parameters for IFS fractals and strange attractors
+	SettleDown int `toml:"settle_down"`
 }
 
 // FractalParameters is a collection of fractal configurations decoded from a

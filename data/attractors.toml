@@ -7,6 +7,7 @@ B = 0.99
 scale = 35
 x_offset = 40
 y_offset = 10
+settle_down = 100
 
 [[fractal]]
 name = "De Jong"
@@ -19,6 +20,7 @@ D = -2.20
 scale = 80
 x_offset = 80
 y_offset = -40
+settle_down = 100
 
 [[fractal]]
 name = "Fractal Dream"
@@ -31,6 +33,7 @@ D = 0.74
 scale = 70
 x_offset = 0
 y_offset = 0
+settle_down = 100
 
 [[fractal]]
 name = "Hopalong"
@@ -42,6 +45,7 @@ C = 2.55983412731439
 scale = 2
 x_offset = 0
 y_offset = 0
+settle_down = 100
 
 [[fractal]]
 name = "Jason Rampe 1"
@@ -54,6 +58,7 @@ D = 0.1384
 scale = 60
 x_offset = -10
 y_offset = 0
+settle_down = 100
 
 [[fractal]]
 name = "Jason Rampe 2"
@@ -66,3 +71,4 @@ D = 0.6267
 scale = 40
 x_offset = -25
 y_offset = 0
+settle_down = 100
