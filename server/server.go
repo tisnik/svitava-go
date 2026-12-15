@@ -95,7 +95,7 @@ func (s HTTPServer) fractalImageHandler(w http.ResponseWriter, r *http.Request) 
 		Width:  uint(width),
 		Height: uint(height),
 	}
-	fmt.Println(fractalName, paletteName, resolution)
+	slog.Info("Fractal to be rendered", "name", fractalName, "palette", paletteName, "resolution", resolution)
 	palette, _ := palettes.LoadTextRGBPalette("data/" + paletteName + ".map")
 	parametersMap, _ := params.LoadFractalParameters(ParameterFileName)
 
@@ -121,9 +121,12 @@ func (s HTTPServer) Serve() {
 	http.HandleFunc("/icons/{name}", s.StaticIconHandler)
 	http.HandleFunc("/scripts/{name}", s.ScriptsHandler)
 	http.HandleFunc("/image/new_fractal/{path}", s.StaticImageHandler)
-	http.HandleFunc("/mandelbrot", s.mandelbrotPageHandler)
-	http.HandleFunc("/complex", s.complexFractalsPageHandler)
-	http.HandleFunc("/attractors", s.attractorsFractalsPageHandler)
+	http.HandleFunc("/fractal-group/mandelbrot", s.GroupMandelbrotPageHander)
+	http.HandleFunc("/fractal-group/complex", s.complexFractalsPageHandler)
+	//http.HandleFunc("/fractal-group/noise", s.complexFractalsPageHandler)
+	http.HandleFunc("/fractal-group/attractors", s.attractorsFractalsPageHandler)
+	//http.HandleFunc("/fractal-group/ifs", s.complexFractalsPageHandler)
+
 	//http.HandleFunc("/image/main/{type}", s.staticImageHandler)
 	http.HandleFunc("/render", s.fractalImageHandler)
 
