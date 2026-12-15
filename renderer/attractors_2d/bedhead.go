@@ -33,7 +33,6 @@ func CalcBedheadAttractor(
 	height := image.Resolution.Height
 
 	// TODO: need to be put into configuration
-	settleDownPoints := 100
 	maxHits := 200.0
 
 	x := 0.0
@@ -43,7 +42,7 @@ func CalcBedheadAttractor(
 		xn, yn := bedhead(x, y, params.A, params.B)
 		xi := int(float64(width)/2 + params.Scale*xn + params.XOffset)
 		yi := int(float64(height)/2 + params.Scale*yn + params.YOffset)
-		if i > settleDownPoints {
+		if i > params.SettleDown {
 			if xi >= 0 && yi >= 0 && xi < int(width) && yi < int(height) {
 				hits := float64(image.R[yi][xi])
 				if hits < maxHits {
