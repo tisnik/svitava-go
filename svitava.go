@@ -33,7 +33,7 @@ const (
 	CONFIG_FILE_NAME = "config.toml"
 )
 
-func runInDemoMode() {
+func runInDemoMode(group string) {
 	slog.Info("Starting demo mode: render all fractals available")
 
 	palette, err := palettes.LoadTextRGBPalette("data/blues.map")
@@ -51,11 +51,50 @@ func runInDemoMode() {
 
 	r := renderer.NewSingleGoroutineRenderer()
 
-	//renderComplexFractals(r, palette, resolution)
-	renderIFS(r, palette, resolution)
+	if group != "" {
+		switch group {
+		case "complex":
+			renderComplexFractals(r, palette, resolution)
+		case "IFS":
+		case "ifs":
+			renderIFS(r, palette, resolution)
+		case "attractor":
+			render2DAttractors(r, palette, resolution)
+		}
+	} else {
+		renderComplexFractals(r, palette, resolution)
+		renderIFS(r, palette, resolution)
+		render2DAttractors(r, palette, resolution)
+	}
 
 }
 
+func render2DAttractors(r renderer.Renderer, palette palettes.Palette, resolution image.Resolution) {
+	parameters, err := params.LoadFractalParameters("data/attractors.toml")
+	slog.Info("Fractal configuration", "parameters", parameters, "error", err)
+
+	var writer image.Writer
+	writer = image.NewBMPImageWriter()
+	slog.Info("BMP image writer initialized")
+
+	fractals := []string{
+		"Bedhead",
+		"De Jong",
+		"Fractal Dream",
+		"Hopalong",
+		"Jason Rampe 1",
+		"Jason Rampe 2",
+	}
+
+	for _, fractal := range fractals {
+		slog.Info("Rendering", fractal, "started")
+		t1 := time.Now()
+		img := r.RenderFractal(resolution, parameters[fractal], palette)
+		writer.WriteImage(fractal+".bmp", img)
+		t2 := time.Now()
+		slog.Info("Rendering", "fractal", fractal, "finished in", t2.Sub(t1))
+	}
+}
 func renderIFS(r renderer.Renderer, palette palettes.Palette, resolution image.Resolution) {
 	parameters, err := params.LoadFractalParameters("data/IFS.toml")
 	slog.Info("Fractal configuration", "parameters", parameters, "error", err)
@@ -142,6 +181,7 @@ func main() {
 	var demoMode bool
 	var fractal string
 	var listFractals bool
+	var group string
 
 	loadedConfiguration, err := configuration.LoadConfiguration(CONFIG_FILE_NAME)
 	if err != nil {
@@ -179,8 +219,11 @@ func main() {
 	flag.UintVar(&port, "p", 8080, "port for the server (shorthand)")
 	flag.UintVar(&port, "port", 8080, "port for the server")
 
-	flag.BoolVar(&demoMode, "d", false, "start in demo mode (render all fractals)")
-	flag.BoolVar(&demoMode, "demo", false, "start in demo mode (render all fractals)")
+	flag.BoolVar(&demoMode, "d", false, "start in demo mode (render all fractals or selected group)")
+	flag.BoolVar(&demoMode, "demo", false, "start in demo mode (render all fractals or selected group")
+
+	flag.StringVar(&group, "g", "", "group of fractals for demo mode: complex, attractors or IFS")
+	flag.StringVar(&group, "group", "", "group of fractals for demo mode: complex, attractors or IFS")
 
 	flag.Parse()
 
@@ -190,7 +233,7 @@ func main() {
 	}
 
 	if demoMode {
-		runInDemoMode()
+		runInDemoMode(group)
 		return
 	}
 
