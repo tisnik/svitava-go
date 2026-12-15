@@ -38,7 +38,6 @@ func CalcIFS(
 	maxPoints := params.Maxiter
 
 	// TODO: need to be part of configuration
-	settleDownPoints := 10
 	maxHits := 50.0
 
 	x1 := 1.0
@@ -56,7 +55,7 @@ func CalcIFS(
 
 		x2 := x1*ifs[j][0] + y1*ifs[j][1] + ifs[j][4]
 		y2 := x1*ifs[j][2] + y1*ifs[j][3] + ifs[j][5]
-		if i > uint(settleDownPoints) {
+		if i > uint(params.SettleDown) {
 			xi := int(float64(width)/2 + params.Scale*x2 + params.XOffset)
 			yi := int(float64(height)/2 + params.Scale*y2 + params.YOffset)
 			if xi >= 0 && yi >= 0 && xi < int(width) && yi < int(height) {
