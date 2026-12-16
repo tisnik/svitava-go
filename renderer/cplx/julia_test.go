@@ -44,6 +44,8 @@ func getStandardJuliaFractalParameters() params.FractalParameter {
 //
 // This test verifies that the four corner pixels of the generated image
 // have an escape time of 1, indicating they are outside the Julia set.
+//
+// Julia variant: Z=Z^2+C is used
 func TestCalcJuliaCorners(t *testing.T) {
 	// test case 1: Points outside Julia set (should escape quickly)
 	params := getStandardJuliaFractalParameters()
@@ -59,6 +61,8 @@ func TestCalcJuliaCorners(t *testing.T) {
 }
 
 // Check escape time for pixel in center of the Julia set.
+//
+// Julia variant: Z=Z^2+C is used
 func TestCalcJuliaCenter(t *testing.T) {
 	// Test case 2: Point inside Julia set (should take more iterations)
 	params := getStandardJuliaFractalParameters()
