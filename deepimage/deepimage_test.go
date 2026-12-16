@@ -21,6 +21,8 @@ import (
 	"github.com/tisnik/svitava-go/palettes"
 )
 
+// TestNew verifies that New creates an image with the requested resolution,
+// correctly sized component images, and no RGBA representation initially.
 func TestNew(t *testing.T) {
 	img, err := deepimage.New(3, 2)
 	if err != nil {
@@ -43,6 +45,8 @@ func TestNew(t *testing.T) {
 	}
 }
 
+// TestNewRejectsInvalidResolution verifies that New returns an error for
+// zero-sized dimensions and dimensions that exceed the supported range.
 func TestNewRejectsInvalidResolution(t *testing.T) {
 	for _, tc := range []struct {
 		name          string
@@ -61,6 +65,8 @@ func TestNewRejectsInvalidResolution(t *testing.T) {
 	}
 }
 
+// TestRImage2IImage verifies that RImage2IImage scales real-valued pixels
+// into intensity values and records each pixel's coordinates in Z.
 func TestRImage2IImage(t *testing.T) {
 	img, err := deepimage.New(3, 2)
 	if err != nil {
@@ -85,6 +91,8 @@ func TestRImage2IImage(t *testing.T) {
 	}
 }
 
+// TestRImage2IImageWithFactor verifies that RImage2IImageWithFactor uses the
+// supplied factor when scaling real-valued pixels into intensity values.
 func TestRImage2IImageWithFactor(t *testing.T) {
 	img, err := deepimage.New(3, 1)
 	if err != nil {
@@ -101,6 +109,8 @@ func TestRImage2IImageWithFactor(t *testing.T) {
 	}
 }
 
+// TestApplyPalette verifies that ApplyPalette converts intensity values into
+// palette-colored, fully opaque RGBA pixels with the expected image bounds.
 func TestApplyPalette(t *testing.T) {
 	img, err := deepimage.New(2, 1)
 	if err != nil {
@@ -120,6 +130,8 @@ func TestApplyPalette(t *testing.T) {
 	}
 }
 
+// TestRImageMinMax verifies that MinMax returns the smallest and largest
+// values in a populated image and the expected infinities for an empty image.
 func TestRImageMinMax(t *testing.T) {
 	image := deepimage.RImage{{deepimage.RPixel(4), deepimage.RPixel(-2)}, {deepimage.RPixel(7), deepimage.RPixel(1)}}
 	min, max := image.MinMax(2, 2)
