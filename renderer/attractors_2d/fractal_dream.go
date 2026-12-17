@@ -32,9 +32,6 @@ func CalcFractalDreamAttractor(
 	width := image.Resolution.Width
 	height := image.Resolution.Height
 
-	// TODO: need to be put into configuration
-	maxHits := 200.0
-
 	x := 0.1
 	y := 0.0
 
@@ -44,8 +41,8 @@ func CalcFractalDreamAttractor(
 		yi := int(float64(height)/2 + params.Scale*yn + params.YOffset)
 		if i > params.SettleDown {
 			if xi >= 0 && yi >= 0 && xi < int(width) && yi < int(height) {
-				hits := float64(image.R[yi][xi])
-				if hits < maxHits {
+				hits := int(image.R[yi][xi])
+				if hits < params.MaxHits {
 					image.R[yi][xi] += 1.0
 				}
 			}
