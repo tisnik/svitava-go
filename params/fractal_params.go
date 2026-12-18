@@ -78,6 +78,7 @@ type FractalParameter struct {
 
 	// Parameters for IFS fractals and strange attractors
 	SettleDown int `toml:"settle_down"`
+	MaxHits    int `toml:"max_hits"`
 }
 
 // FractalParameters is a collection of fractal configurations decoded from a
