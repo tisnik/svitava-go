@@ -1,15 +1,20 @@
 <h2>Mandelbrot and Julia fractals</h2>
 
-<p><a href="/" hx-get="/main-menu" hx-target="#ui" hx-swap="innerHTML">
+<p>
+<a href="/" hx-get="/main-menu" hx-target="#ui" hx-swap="innerHTML">
   <img src="/icons/back2.svg" class="menu_item">Main menu</a>
-</p>
-
-<p><a href="/new-fractal" hx-get="/new-fractal" hx-target="#ui" hx-swap="innerHTML">
+&nbsp;
+<a href="/new-fractal" hx-get="/new-fractal" hx-target="#ui" hx-swap="innerHTML">
   <img src="/icons/back1.svg" class="menu_item">Fractal selection</a>
 </p>
 
 <table border="0">
     <tr>
-        <td>FOO</td>
+        <td><img src="/render?fractal=Classic%20Mandelbrot%20set&width=256&height=256&palette=mandmap" /></a></td>
+        <td><img src="/render?fractal=Classic%20Julia%20set&width=256&height=256&palette=mandmap" /></a></td>
+    </tr>
+    <tr>
+        <td>Classic Mandelbrot set</td>
+        <td>Classic Julia set</td>
     </tr>
 </table>

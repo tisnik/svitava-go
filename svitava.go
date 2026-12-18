@@ -36,13 +36,19 @@ const (
 func runInDemoMode(group string) {
 	slog.Info("Starting demo mode: render all fractals available")
 
-	palette, err := palettes.LoadTextRGBPalette("data/blues.map")
+	bluePalette, err := palettes.LoadTextRGBPalette("data/blues.map")
 	if err != nil {
 		slog.Error("Unable to load palette")
 		return
 	}
 
-	slog.Info("Color palette loaded")
+	grayscalePalette, err := palettes.LoadTextRGBPalette("data/grayscale.map")
+	if err != nil {
+		slog.Error("Unable to load palette")
+		return
+	}
+
+	slog.Info("Color palettes loaded")
 
 	resolution := image.Resolution{
 		Width:  512,
@@ -54,17 +60,17 @@ func runInDemoMode(group string) {
 	if group != "" {
 		switch group {
 		case "complex":
-			renderComplexFractals(r, palette, resolution)
+			renderComplexFractals(r, bluePalette, resolution)
 		case "IFS":
 		case "ifs":
-			renderIFS(r, palette, resolution)
+			renderIFS(r, grayscalePalette, resolution)
 		case "attractor":
-			render2DAttractors(r, palette, resolution)
+			render2DAttractors(r, grayscalePalette, resolution)
 		}
 	} else {
-		renderComplexFractals(r, palette, resolution)
-		renderIFS(r, palette, resolution)
-		render2DAttractors(r, palette, resolution)
+		renderComplexFractals(r, bluePalette, resolution)
+		renderIFS(r, bluePalette, resolution)
+		render2DAttractors(r, bluePalette, resolution)
 	}
 
 }
@@ -103,14 +109,21 @@ func renderIFS(r renderer.Renderer, palette palettes.Palette, resolution image.R
 	writer = image.NewBMPImageWriter()
 	slog.Info("BMP image writer initialized")
 
-	fractal := "Spiral"
+	fractals := []string{
+		"Spiral",
+		"Spiral",
+		"InvJulia1",
+		"InvJulia2",
+	}
 
-	slog.Info("Rendering", "Spiral", "started")
-	t1 := time.Now()
-	img := r.RenderFractal(resolution, parameters[fractal], palette)
-	writer.WriteImage("IFS.bmp", img)
-	t2 := time.Now()
-	slog.Info("Rendering", "fractal", fractal, "finished in", t2.Sub(t1))
+	for _, fractal := range fractals {
+		slog.Info("Rendering", fractal, "started")
+		t1 := time.Now()
+		img := r.RenderFractal(resolution, parameters[fractal], palette)
+		writer.WriteImage(fractal+".bmp", img)
+		t2 := time.Now()
+		slog.Info("Rendering", "fractal", fractal, "finished in", t2.Sub(t1))
+	}
 }
 
 func renderComplexFractals(r renderer.Renderer, palette palettes.Palette, resolution image.Resolution) {
