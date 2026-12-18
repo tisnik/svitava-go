@@ -1,8 +1,33 @@
 [[fractal]]
 name = "Spiral"
 type = "IFS"
-maxiter = 30000
+maxiter = 300000
 scale = 30
 x_offset = 0.0
 y_offset =-150.0
 settle_down = 100
+max_hits = 50
+
+[[fractal]]
+name = "InvJulia1"
+type = "inv_julia"
+maxiter = 100000000
+scale = 180
+x_offset = 0.0
+y_offset = 0.0
+cx0 = -0.390540870218399
+cy0 = -0.586787907346969
+settle_down = 10
+max_hits = 10
+
+[[fractal]]
+name = "InvJulia2"
+type = "inv_julia"
+maxiter = 100000000
+scale = 160
+x_offset = 0.0
+y_offset = 0.0
+cx0 = -0.769824999999999998320
+cy0 = -0.109270000000000000000
+settle_down = 10
+max_hits = 10

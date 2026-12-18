@@ -37,9 +37,6 @@ func CalcIFS(
 
 	maxPoints := params.Maxiter
 
-	// TODO: need to be part of configuration
-	maxHits := 50.0
-
 	x1 := 1.0
 	y1 := 1.0
 
@@ -59,8 +56,8 @@ func CalcIFS(
 			xi := int(float64(width)/2 + params.Scale*x2 + params.XOffset)
 			yi := int(float64(height)/2 + params.Scale*y2 + params.YOffset)
 			if xi >= 0 && yi >= 0 && xi < int(width) && yi < int(height) {
-				hits := float64(image.R[yi][xi])
-				if hits < maxHits {
+				hits := int(image.R[yi][xi])
+				if hits < params.MaxHits {
 					image.R[yi][xi] += 1.0
 				}
 			}

@@ -1,5 +1,5 @@
 [[fractal]]
-name = "Mandelbrot"
+name = "Classic Mandelbrot set"
 type = "mandelbrot"
 cx0 = 0.0
 cy0 = 0.0
@@ -12,6 +12,18 @@ ymax = 1.5
 palette.name = "xyz"
 palette.shift = 0
 palette.slope = 3
+
+[[fractal]]
+name = "Classic Julia set"
+type = "julia"
+cx0 = 0.0
+cy0 = 1.0
+maxiter = 1000
+bailout = 4
+xmin = -2.0
+xmax = 2.0
+ymin = -2.0
+ymax = 2.0
 
 [[fractal]]
 name = "Manowar"
@@ -45,6 +57,7 @@ scale = 40
 x_offset = 20
 y_offset = 5
 settle_down = 100
+max_hits = 200
 
 [[fractal]]
 name = "De Jong"
@@ -58,6 +71,7 @@ scale = 80
 x_offset = 80
 y_offset = -40
 settle_down = 100
+max_hits = 200
 
 [[fractal]]
 name = "Fractal Dream"
@@ -71,6 +85,7 @@ scale = 70
 x_offset = 0
 y_offset = 0
 settle_down = 100
+max_hits = 200
 
 [[fractal]]
 name = "Hopalong"
@@ -82,6 +97,8 @@ C = 2.55983412731439
 scale = 2
 x_offset = 0
 y_offset = 0
+settle_down = 100
+max_hits = 200
 
 [[fractal]]
 name = "Spiral"
@@ -91,3 +108,16 @@ scale = 30
 x_offset = 0.0
 y_offset =-150.0
 settle_down = 100
+max_hits = 200
+
+[[fractal]]
+name = "InvJulia"
+type = "inv_julia"
+maxiter = 100000000
+scale = 180
+x_offset = 0.0
+y_offset = 0.0
+cx = -0.390540870218399
+cy = -0.586787907346969
+settle_down = 10
+max_hits = 10
