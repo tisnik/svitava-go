@@ -102,6 +102,7 @@ func (r SingleGoroutineRenderer) RenderFractal(
 		"jason_rampe_1":     attractors_2d.CalcJasonRampe1Attractor,
 		"jason_rampe_2":     attractors_2d.CalcJasonRampe2Attractor,
 		"IFS":               IFS.CalcIFS,
+		"inv_julia":         IFS.CalcInverseJulia,
 	}
 
 	function, exists := functions[params.Type]
