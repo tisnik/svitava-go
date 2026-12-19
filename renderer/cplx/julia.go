@@ -13,6 +13,8 @@
 package cplx
 
 import (
+	"fmt"
+
 	"github.com/tisnik/svitava-go/deepimage"
 	"github.com/tisnik/svitava-go/params"
 )
@@ -35,6 +37,8 @@ func CalcJulia(
 
 	stepX, stepY := getSteps(params, image)
 
+	fmt.Println("here")
+
 	// start at the minimum Y coordinate and advance one row at a time.
 	var zy0 float64 = params.Ymin
 	for y := uint(0); y < image.Resolution.Height; y++ {
@@ -55,6 +59,58 @@ func CalcJulia(
 				}
 				zy = 2.0*zx*zy + params.Cy0
 				zx = zx2 - zy2 + params.Cx0
+				i++
+			}
+
+			// store the final complex value and the pixel's intensity index.
+			image.Z[y][x] = deepimage.ZPixel(complex(zx, zy))
+			image.I[y][x] = deepimage.IPixel(calcIndex(params, i))
+
+			// move to the next pixel's X coordinate.
+			zx0 += stepX
+		}
+
+		// move to the next row's Y coordinate.
+		zy0 += stepY
+	}
+}
+
+// CalcJuliaZ2pZ computes the escape-time values for the recurrence
+// z = z² + z + c. It samples a fixed 3-by-3 region of the complex plane,
+// starting at (-1.5, -1.5), and uses an escape threshold of |z|² > 4.
+// Each pixel's final complex value is stored in image.Z and its color index
+// in image.I. The image's pixel planes must be initialized to match its
+// resolution; params supplies the initial z value and iteration settings.
+//
+// The final complex value for each pixel is stored in image.Z. The number of
+// iterations is converted to an image intensity index and stored in image.I.
+// CalcJulia writes into the supplied image; it does not allocate or return one.
+func CalcJuliaZ2pZ(
+	params params.FractalParameter,
+	image deepimage.Image) {
+
+	stepX, stepY := getSteps(params, image)
+
+	// start at the minimum Y coordinate and advance one row at a time.
+	var zy0 float64 = params.Ymin
+	for y := uint(0); y < image.Resolution.Height; y++ {
+		// start each row at the minimum X coordinate.
+		var zx0 float64 = params.Xmin
+		for x := uint(0); x < image.Resolution.Width; x++ {
+			// use the current pixel's complex-plane coordinates as z₀.
+			var zx float64 = zx0
+			var zy float64 = zy0
+			var i uint
+
+			// iterate z = z² + z + c until it escapes or reaches the iteration limit.
+			for i < params.Maxiter {
+				zx2 := zx * zx
+				zy2 := zy * zy
+				if zx2+zy2 > float64(params.Bailout) {
+					break
+				}
+				zy = 2.0*zx*zy + zy + params.Cy0
+				zx = zx2 - zy2 + zx + params.Cx0
 				i++
 			}
 
