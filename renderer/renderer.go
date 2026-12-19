@@ -77,6 +77,7 @@ func (r SingleGoroutineRenderer) RenderFractal(
 		"mandelbrot_fn":     cplx.CalcMandelbrotFn,
 		"julia_z3":          cplx.CalcJuliaZ3,
 		"julia_z4":          cplx.CalcJuliaZ4,
+		"julia_z2pz":        cplx.CalcJuliaZ2pZ,
 		"julia_fn":          cplx.CalcJuliaFn,
 		"barnsley_m1":       cplx.CalcBarnsleyMandelbrotM1,
 		"barnsley_j1":       cplx.CalcBarnsleyJuliaJ1,

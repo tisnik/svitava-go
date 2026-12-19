@@ -146,6 +146,8 @@ func renderComplexFractals(r renderer.Renderer, palette palettes.Palette, resolu
 		"Lambda, Julia variant",
 		"Manowar, Mandelbrot variant",
 		"Manowar, Julia variant",
+		"Mandelbrot set z=z^2+z+c",
+		"Julia set z=z^2+z+c",
 	}
 
 	for _, fractal := range fractals {
