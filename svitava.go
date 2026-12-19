@@ -168,13 +168,15 @@ func renderComplexFractals(r renderer.Renderer, palette palettes.Palette, resolu
 		"Julia set z=z^2+z+c",
 	}
 
+	var done = make(chan string)
+
 	for _, fractal := range fractals {
-		slog.Info("Rendering", fractal, "started")
-		t1 := time.Now()
-		img := r.RenderFractal(resolution, parameters[fractal], palette)
-		writer.WriteImage(fractal+".bmp", img)
-		t2 := time.Now()
-		slog.Info("Rendering", "fractal", fractal, "finished in", t2.Sub(t1))
+		go renderFractal(fractal, r, palette, resolution, writer, parameters[fractal], done)
+	}
+
+	for range fractals {
+		fractal := <-done
+		slog.Info("Rendering", "fractal", fractal, "done", "ok")
 	}
 }
 
