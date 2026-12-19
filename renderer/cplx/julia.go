@@ -1,5 +1,5 @@
 //
-//  (C) Copyright 2024, 2025  Pavel Tisnovsky
+//  (C) Copyright 2024, 2025, 2026  Pavel Tisnovsky
 //
 //  All rights reserved. This program and the accompanying materials
 //  are made available under the terms of the Eclipse Public License v1.0
@@ -13,8 +13,6 @@
 package cplx
 
 import (
-	"fmt"
-
 	"github.com/tisnik/svitava-go/deepimage"
 	"github.com/tisnik/svitava-go/params"
 )
@@ -36,8 +34,6 @@ func CalcJulia(
 	image deepimage.Image) {
 
 	stepX, stepY := getSteps(params, image)
-
-	fmt.Println("here")
 
 	// start at the minimum Y coordinate and advance one row at a time.
 	var zy0 float64 = params.Ymin

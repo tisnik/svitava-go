@@ -181,3 +181,55 @@ func BenchmarkCalcJuliaCx0Cy1(b *testing.B) {
 		cplx.CalcJulia(params, image)
 	}
 }
+
+// BenchmarkCalcJuliaZ2pZCx0Cy0 benchmarks JuliaZ2pZ rendering with the constant
+// c = 0 + 0i for a 512×512 image with up to 1000 iterations per pixel.
+func BenchmarkCalcJuliaZ2pZCx0Cy0(b *testing.B) {
+	params := params.FractalParameter{
+		Cx0:     0,
+		Cy0:     0,
+		Xmin:    -2.0,
+		Ymin:    -2.0,
+		Xmax:    2.0,
+		Ymax:    2.0,
+		Maxiter: MAXITER,
+		Bailout: 4,
+		Palette: params.Palette{
+			Shift: 0,
+			Slope: 1,
+		},
+	}
+	image, err := deepimage.New(WIDTH, HEIGHT)
+	if err != nil {
+		b.Fail()
+	}
+	for i := 0; i < b.N; i++ {
+		cplx.CalcJuliaZ2pZ(params, image)
+	}
+}
+
+// BenchmarkCalcJuliaZ2pZCx0Cy1 benchmarks JuliaZ2pZ rendering with the constant
+// c = 0 + 1i for a 512×512 image with up to 1000 iterations per pixel.
+func BenchmarkCalcJuliaZ2pZCx0Cy1(b *testing.B) {
+	params := params.FractalParameter{
+		Cx0:     0,
+		Cy0:     1,
+		Xmin:    -2.0,
+		Ymin:    -2.0,
+		Xmax:    2.0,
+		Ymax:    2.0,
+		Maxiter: MAXITER,
+		Bailout: 4,
+		Palette: params.Palette{
+			Shift: 0,
+			Slope: 1,
+		},
+	}
+	image, err := deepimage.New(WIDTH, HEIGHT)
+	if err != nil {
+		b.Fail()
+	}
+	for i := 0; i < b.N; i++ {
+		cplx.CalcJuliaZ2pZ(params, image)
+	}
+}
