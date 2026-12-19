@@ -101,6 +101,23 @@ func render2DAttractors(r renderer.Renderer, palette palettes.Palette, resolutio
 		slog.Info("Rendering", "fractal", fractal, "finished in", t2.Sub(t1))
 	}
 }
+
+func renderFractal(fractal string,
+	r renderer.Renderer,
+	palette palettes.Palette,
+	resolution image.Resolution,
+	writer image.Writer,
+	parameters params.FractalParameter,
+	done chan string) {
+	slog.Info("Rendering", fractal, "started")
+	t1 := time.Now()
+	img := r.RenderFractal(resolution, parameters, palette)
+	writer.WriteImage(fractal+".bmp", img)
+	t2 := time.Now()
+	slog.Info("Rendering", "fractal", fractal, "finished in", t2.Sub(t1))
+	done <- fractal
+}
+
 func renderIFS(r renderer.Renderer, palette palettes.Palette, resolution image.Resolution) {
 	parameters, err := params.LoadFractalParameters("data/IFS.toml")
 	slog.Info("Fractal configuration", "parameters", parameters, "error", err)
@@ -111,18 +128,19 @@ func renderIFS(r renderer.Renderer, palette palettes.Palette, resolution image.R
 
 	fractals := []string{
 		"Spiral",
-		"Spiral",
 		"InvJulia1",
 		"InvJulia2",
 	}
 
+	var done = make(chan string)
+
 	for _, fractal := range fractals {
-		slog.Info("Rendering", fractal, "started")
-		t1 := time.Now()
-		img := r.RenderFractal(resolution, parameters[fractal], palette)
-		writer.WriteImage(fractal+".bmp", img)
-		t2 := time.Now()
-		slog.Info("Rendering", "fractal", fractal, "finished in", t2.Sub(t1))
+		go renderFractal(fractal, r, palette, resolution, writer, parameters[fractal], done)
+	}
+
+	for range fractals {
+		fractal := <-done
+		slog.Info("Rendering", "fractal", fractal, "done", "ok")
 	}
 }
 
