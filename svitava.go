@@ -165,7 +165,9 @@ func renderComplexFractals(r renderer.Renderer, palette palettes.Palette, resolu
 		"Manowar, Mandelbrot variant",
 		"Manowar, Julia variant",
 		"Mandelbrot set z=z^2+z+c",
+		"Mandelbrot set z=z^2-z+c",
 		"Julia set z=z^2+z+c",
+		"Julia set z=z^2-z+c",
 	}
 
 	var done = make(chan string)

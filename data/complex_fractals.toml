@@ -110,6 +110,18 @@ ymin = -2.0
 ymax = 2.0
  
 [[fractal]]
+name = "Julia set z=z^2-z+c"
+type = "julia_z2mz"
+cx0 = 0.6
+cy0 = 0.8
+maxiter = 1000
+bailout = 4
+xmin = -1.5
+xmax = 2.5
+ymin = -2.0
+ymax = 2.0
+
+[[fractal]]
 name = "Mandelbrot set z=sin(z)*c"
 type = "mandelbrot_fn"
 cx0 = 0.0
