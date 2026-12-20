@@ -4,7 +4,8 @@ SHELL := /bin/bash
 
 SOURCES:=$(shell find . -name '*.go')
 BINARY:=svitava-go
-OUTDIR:=.
+#OUTDIR:=.
+OUTDIR:=/tmp/ramdisk
 
 default: build
 
@@ -20,6 +21,18 @@ run:	${OUTDIR}/${BINARY}
 
 ${OUTDIR}/${BINARY}:	${SOURCES}
 	@go build -o ${OUTDIR}
+
+test:	## Run tests
+	go test -v ./... -coverprofile=coverage.out
+
+coverage.out:	## Run tests
+	go test -v ./... -coverprofile=coverage.out
+
+coverage:	coverage.out
+	go tool cover -func=coverage.out
+
+html-coverage:	coverage.out
+	go tool cover -html=coverage.out
 
 benchmark: ## Run benchmarks
 	@go test -bench . ./...

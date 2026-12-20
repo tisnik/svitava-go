@@ -7,3 +7,7 @@ svitava-go
 *.jpeg
 *.jpg
 *.jar
+
+coverage.out
+svitava
+
