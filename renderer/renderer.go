@@ -78,6 +78,7 @@ func (r SingleGoroutineRenderer) RenderFractal(
 		"julia_z3":          cplx.CalcJuliaZ3,
 		"julia_z4":          cplx.CalcJuliaZ4,
 		"julia_z2pz":        cplx.CalcJuliaZ2pZ,
+		"julia_z2mz":        cplx.CalcJuliaZ2mZ,
 		"julia_fn":          cplx.CalcJuliaFn,
 		"barnsley_m1":       cplx.CalcBarnsleyMandelbrotM1,
 		"barnsley_j1":       cplx.CalcBarnsleyJuliaJ1,
@@ -108,9 +109,11 @@ func (r SingleGoroutineRenderer) RenderFractal(
 
 	function, exists := functions[params.Type]
 	if !exists {
+		slog.Warn("fractal type does not exist", "type", params.Type)
 		// Return default function
 		function = cplx.CalcMandelbrotComplex
 	}
 
+	slog.Info("Started rendering fractal type", "type", params.Type)
 	return render(resolution.Width, resolution.Height, params, palette, function)
 }
