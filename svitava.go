@@ -62,9 +62,12 @@ func runInDemoMode(group string) {
 		case "complex":
 			renderComplexFractals(r, bluePalette, resolution)
 		case "IFS":
+			fallthrough
 		case "ifs":
 			renderIFS(r, grayscalePalette, resolution)
 		case "attractor":
+			fallthrough
+		case "attractors":
 			render2DAttractors(r, grayscalePalette, resolution)
 		}
 	} else {
@@ -73,6 +76,22 @@ func runInDemoMode(group string) {
 		render2DAttractors(r, bluePalette, resolution)
 	}
 
+}
+
+func renderFractal(fractal string,
+	r renderer.Renderer,
+	palette palettes.Palette,
+	resolution image.Resolution,
+	writer image.Writer,
+	parameters params.FractalParameter,
+	done chan string) {
+	slog.Info("Rendering", fractal, "started")
+	t1 := time.Now()
+	img := r.RenderFractal(resolution, parameters, palette)
+	writer.WriteImage(fractal+".bmp", img)
+	t2 := time.Now()
+	slog.Info("Rendering", "fractal", fractal, "finished in", t2.Sub(t1))
+	done <- fractal
 }
 
 func render2DAttractors(r renderer.Renderer, palette palettes.Palette, resolution image.Resolution) {
@@ -92,30 +111,16 @@ func render2DAttractors(r renderer.Renderer, palette palettes.Palette, resolutio
 		"Jason Rampe 2",
 	}
 
-	for _, fractal := range fractals {
-		slog.Info("Rendering", fractal, "started")
-		t1 := time.Now()
-		img := r.RenderFractal(resolution, parameters[fractal], palette)
-		writer.WriteImage(fractal+".bmp", img)
-		t2 := time.Now()
-		slog.Info("Rendering", "fractal", fractal, "finished in", t2.Sub(t1))
-	}
-}
+	var done = make(chan string)
 
-func renderFractal(fractal string,
-	r renderer.Renderer,
-	palette palettes.Palette,
-	resolution image.Resolution,
-	writer image.Writer,
-	parameters params.FractalParameter,
-	done chan string) {
-	slog.Info("Rendering", fractal, "started")
-	t1 := time.Now()
-	img := r.RenderFractal(resolution, parameters, palette)
-	writer.WriteImage(fractal+".bmp", img)
-	t2 := time.Now()
-	slog.Info("Rendering", "fractal", fractal, "finished in", t2.Sub(t1))
-	done <- fractal
+	for _, fractal := range fractals {
+		go renderFractal(fractal, r, palette, resolution, writer, parameters[fractal], done)
+	}
+
+	for range fractals {
+		fractal := <-done
+		slog.Info("Rendering", "fractal", fractal, "done", "ok")
+	}
 }
 
 func renderIFS(r renderer.Renderer, palette palettes.Palette, resolution image.Resolution) {
